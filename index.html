@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Chain Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">Word Chain Challenge</h1>
+            <div class="game-subtitle">Test your vocabulary and quick thinking!</div>
+        </header>
+
+        <section class="game-rules">
+            <h2>Game Rules</h2>
+            <ul>
+                <li>Each new word must start with the last letter of the previous word</li>
+                <li>You cannot reuse the same word</li>
+                <li>Words must be at least 2 letters long</li>
+                <li>Words must be valid English words</li>
+                <li>Type 'quit' to end the game</li>
+            </ul>
+        </section>
+
+        <section class="game-status">
+            <div class="status-item">
+                <span class="status-label">Player Score:</span>
+                <span class="status-value" id="score">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">AI Score:</span>
+                <span class="status-value" id="ai-score">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Current Turn:</span>
+                <span class="status-value" id="current-turn">Player</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Current Word:</span>
+                <span class="status-value" id="current-word">None</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Next Letter:</span>
+                <span class="status-value" id="next-letter">Any</span>
+            </div>
+            <div class="status-item countdown-container">
+                <span class="status-label">Time Left:</span>
+                <span class="status-value countdown" id="countdown">10</span>
+            </div>
+        </section>
+
+        <section class="game-mode">
+            <h2>Game Mode</h2>
+            <div class="mode-buttons">
+                <button id="human-mode-btn" class="btn-secondary">Human vs Human</button>
+                <button id="ai-mode-btn" class="btn-secondary">Human vs AI</button>
+                <button id="practice-mode-btn" class="btn-secondary">Practice Mode</button>
+                <button id="online-mode-btn" class="btn-primary active">Online Mode</button>
+            </div>
+        </section>
+
+        <section class="online-section" id="online-section">
+            <h2>Online Players</h2>
+            <div class="online-content">
+                <div class="player-list" id="player-list">
+                    <div class="empty-list">No online players yet</div>
+                </div>
+                <div class="online-actions">
+                    <button id="refresh-btn" class="btn-secondary">Refresh List</button>
+                    <button id="create-room-btn" class="btn-primary">Create Room</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal" id="room-modal">
+            <div class="modal-content">
+                <h2>Create Room</h2>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="room-name">Room Name:</label>
+                        <input type="text" id="room-name" placeholder="Enter room name">
+                    </div>
+                    <div class="form-group">
+                        <label for="player-name">Your Name:</label>
+                        <input type="text" id="player-name" placeholder="Enter your name">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="join-room-btn" class="btn-primary">Create & Join</button>
+                    <button id="close-room-modal-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="game-difficulty" id="game-difficulty">
+            <h2>AI Difficulty</h2>
+            <div class="difficulty-buttons">
+                <button id="easy-btn" class="btn-primary active">Easy</button>
+                <button id="medium-btn" class="btn-secondary">Medium</button>
+                <button id="hard-btn" class="btn-secondary">Hard</button>
+            </div>
+        </section>
+
+        <section class="game-input">
+            <div class="input-prompt" id="input-prompt">Enter the first word:</div>
+            <div class="input-container">
+                <input type="text" id="word-input" placeholder="Type your word here..." autocomplete="off">
+                <button id="submit-btn" class="btn-primary">Submit</button>
+                <button id="reset-btn" class="btn-secondary">Reset Game</button>
+            </div>
+            <div class="message" id="message"></div>
+        </section>
+
+        <section class="game-history">
+            <h2>Word History</h2>
+            <div class="history-list" id="history-list">
+                <div class="empty-history">No words used yet. Start the game!</div>
+            </div>
+        </section>
+
+        <footer class="game-footer">
+            <div class="footer-content">
+                <p>Word Chain Challenge &copy; 2026</p>
+                <p>Test your vocabulary skills!</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <h2>Game Over!</h2>
+            <div class="modal-stats">
+                <div>Final Score: <span id="final-score">0</span></div>
+                <div>Total Words: <span id="total-words">0</span></div>
+            </div>
+            <div class="modal-actions">
+                <button id="play-again-btn" class="btn-primary">Play Again</button>
+                <button id="close-modal-btn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
